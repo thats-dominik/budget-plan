@@ -5,12 +5,18 @@ export default function Home() {
     <main className="min-h-screen p-4">
       <h1 className="text-2xl font-bold">Budget Planner</h1>
       <p className="text-muted-foreground mt-2">Personal budget and wealth planner</p>
-      <nav className="mt-6">
+      <nav className="mt-6 flex flex-col gap-2">
         <Link
           href="/accounts"
           className="text-primary underline-offset-4 hover:underline"
         >
           Konten verwalten
+        </Link>
+        <Link
+          href="/categories"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          Kategorien verwalten
         </Link>
       </nav>
     </main>
