@@ -7,6 +7,12 @@ export default function Home() {
       <p className="text-muted-foreground mt-2">Personal budget and wealth planner</p>
       <nav className="mt-6 flex flex-col gap-2">
         <Link
+          href="/dashboard"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          Dashboard
+        </Link>
+        <Link
           href="/accounts"
           className="text-primary underline-offset-4 hover:underline"
         >
