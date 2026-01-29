@@ -77,3 +77,26 @@ Stores user transactions (the source of truth for all financial data).
 - Deleting an account cascades to delete its transactions
 - Deleting a category sets category_id to NULL (preserves transactions)
 - RLS ensures users can only access their own transactions
+
+### budgets
+
+Stores budget targets per category and period.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | UUID | Primary key |
+| owner_id | UUID | References auth.users(id), owner of the budget |
+| category_id | UUID | References categories(id), the category being budgeted |
+| period_start | DATE | Start date of the budget period |
+| period_end | DATE | End date of the budget period |
+| target_amount | NUMERIC(19,4) | Target budget amount (negative allowed) |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+
+**Design notes:**
+- Budgets are target values only (not tied to available money)
+- Negative budgets are allowed
+- No "ready to assign" or envelope logic
+- One budget per category per period per user (enforced by unique constraint)
+- period_start must be <= period_end (enforced by check constraint)
+- Deleting a category cascades to delete its budgets
+- RLS ensures users can only access their own budgets
