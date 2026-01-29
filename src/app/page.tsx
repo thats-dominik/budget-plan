@@ -36,6 +36,12 @@ export default function Home() {
         >
           Budgets verwalten
         </Link>
+        <Link
+          href="/import"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          CSV Import (YNAB)
+        </Link>
       </nav>
     </main>
   );
