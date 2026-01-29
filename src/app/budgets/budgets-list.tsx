@@ -107,6 +107,56 @@ export function BudgetsList({
         </Button>
       </div>
 
+      {/* Period Summary */}
+      {budgets.length > 0 && (
+        <div className="border rounded-lg p-4 bg-muted/30">
+          <h2 className="text-sm font-medium text-muted-foreground mb-3">
+            Übersicht
+          </h2>
+          {(() => {
+            const totalBudgeted = budgets.reduce(
+              (sum, b) => sum + b.target_amount,
+              0
+            )
+            const totalSpent = budgets.reduce((sum, b) => {
+              const categorySpending = spendingMap.get(b.category_id)
+              return sum + (categorySpending?.net_spending ?? 0)
+            }, 0)
+            const totalRemaining = totalBudgeted - totalSpent
+            const isOverall = totalRemaining < 0
+
+            return (
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <p className="text-xs text-muted-foreground">Geplant</p>
+                  <p className="text-lg font-semibold">
+                    {formatAmount(totalBudgeted)}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Ausgegeben</p>
+                  <p className="text-lg font-semibold">
+                    {formatAmount(totalSpent)}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">
+                    {isOverall ? "Überschritten" : "Verfügbar"}
+                  </p>
+                  <p
+                    className={`text-lg font-semibold ${
+                      isOverall ? "text-red-500" : "text-green-500"
+                    }`}
+                  >
+                    {formatAmount(Math.abs(totalRemaining))}
+                  </p>
+                </div>
+              </div>
+            )
+          })()}
+        </div>
+      )}
+
       {budgets.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           <p>Keine Budgets für diesen Monat.</p>
