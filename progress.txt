@@ -289,3 +289,22 @@
   - Use `sharp-cli` via npx to convert SVG to PNG for icons
 
 ---
+
+## 2026-01-29 - ST-18
+
+- What was implemented: Visual polish for consistency across all pages
+- Files changed:
+  - Updated `src/app/accounts/accounts-list.tsx` - Added back navigation link and consistent header
+  - Updated `src/app/categories/categories-list.tsx` - Added back navigation link and consistent header
+  - Updated `src/app/transactions/transactions-list.tsx` - Added back navigation link and consistent header
+  - Updated `src/app/budgets/budgets-list.tsx` - Added back navigation link
+  - Updated `src/app/import/page.tsx` - Added back navigation link and max-w-2xl container
+  - Updated `src/app/dashboard/page.tsx` - Added max-w-2xl container for consistency
+  - Updated `src/app/page.tsx` - Added max-w-2xl container for consistency
+- **Learnings for future iterations:**
+  - Consistent pattern for page headers: title on left, "Zurück" link on right
+  - Use `max-w-2xl mx-auto` container for all content pages
+  - All list pages already had empty states from previous stories
+  - TypeScript and ESLint pass without errors
+
+---
