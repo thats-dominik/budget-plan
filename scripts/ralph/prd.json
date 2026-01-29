@@ -174,7 +174,7 @@
         "Verify in browser"
       ],
       "priority": 13,
-      "passes": false,
+      "passes": true,
       "notes": "Mobile-first layout."
     },
     {

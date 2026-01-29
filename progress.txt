@@ -199,3 +199,18 @@
   - Same RLS pattern applies: 4 policies for SELECT/INSERT/UPDATE/DELETE using `auth.uid() = owner_id`
 
 ---
+
+## 2026-01-29 - ST-13
+
+- What was implemented: Dashboard summary with total assets and account balances
+- Files changed:
+  - Created `src/app/dashboard/page.tsx` - Server component displaying total assets and account balance list
+  - Created `src/app/dashboard/actions.ts` - Server action `getDashboardSummary` computing balances from transactions
+  - Updated `src/app/page.tsx` - Added navigation link to dashboard
+- **Learnings for future iterations:**
+  - Balance calculation: iterate through all transactions, sum (inflow - outflow) per account
+  - Use Map for O(n) aggregation of balances per account_id
+  - Dashboard patterns: single summary card at top + list card below for details
+  - formatCurrency using `Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" })` for German locale
+
+---
