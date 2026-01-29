@@ -13,6 +13,18 @@
 
 ---
 
+## 2026-01-29 - ST-12
+
+- What was implemented: Budget overview showing period summary with totals and variance
+- Files changed:
+  - Updated `src/app/budgets/budgets-list.tsx` - Added period summary section with Geplant/Ausgegeben/Verfügbar grid
+- **Learnings for future iterations:**
+  - Summary calculations can use the existing spendingMap from the component
+  - IIFE pattern `{(() => { ... })()}` useful for inline calculations in JSX without separate variables
+  - Use grid layout (grid-cols-3) for summary metrics display
+
+---
+
 ## 2026-01-29 - ST-11
 
 - What was implemented: Budget calculations showing spend vs target per category
