@@ -81,7 +81,7 @@
         "Verify in browser"
       ],
       "priority": 6,
-      "passes": false,
+      "passes": true,
       "notes": "Use simple UI; no hierarchy."
     },
     {

@@ -13,6 +13,22 @@
 
 ---
 
+## 2026-01-29 - ST-06
+
+- What was implemented: Categories UI with list view, create/edit/delete via dialog
+- Files changed:
+  - Created `src/app/categories/page.tsx` - Server component fetching categories
+  - Created `src/app/categories/actions.ts` - Server actions for CRUD operations
+  - Created `src/app/categories/categories-list.tsx` - Client component with flat list
+  - Created `src/app/categories/category-form.tsx` - Dialog form for create/edit
+  - Updated `src/app/page.tsx` - Added navigation link to categories
+- **Learnings for future iterations:**
+  - Categories UI is simpler than accounts (no tree structure needed)
+  - Same patterns apply: server component page + client list component + form dialog
+  - Category type exported from actions.ts for use in client components
+
+---
+
 ## 2026-01-29 - ST-05
 
 - What was implemented: Categories data model with RLS policies
