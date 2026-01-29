@@ -51,3 +51,29 @@ Stores user categories for organizing transactions and budgets.
 - Categories are flat (no hierarchy in MVP)
 - Savings goals are normal categories with a target value (handled in budgets table)
 - RLS ensures users can only access their own categories
+
+### transactions
+
+Stores user transactions (the source of truth for all financial data).
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | UUID | Primary key |
+| owner_id | UUID | References auth.users(id), owner of the transaction |
+| account_id | UUID | References accounts(id), the account for this transaction |
+| category_id | UUID | Optional references categories(id), the category for this transaction |
+| date | DATE | Transaction date |
+| payee | TEXT | Optional payee/recipient name |
+| inflow | NUMERIC(19,4) | Amount coming in (default 0) |
+| outflow | NUMERIC(19,4) | Amount going out (default 0) |
+| note | TEXT | Optional note/memo |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+
+**Design notes:**
+- Transactions are the single source of truth
+- Every transaction is manually entered (no auto-import in MVP)
+- No implicit status (cleared, uncleared, reconciled)
+- category_id is optional to allow uncategorized transactions
+- Deleting an account cascades to delete its transactions
+- Deleting a category sets category_id to NULL (preserves transactions)
+- RLS ensures users can only access their own transactions
