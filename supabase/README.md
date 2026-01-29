@@ -35,3 +35,19 @@ Stores user accounts (bank accounts, cash, investments, etc.).
 - Hierarchy is user-defined via parent_id
 - Unlimited nesting is allowed
 - RLS ensures users can only access their own accounts
+
+### categories
+
+Stores user categories for organizing transactions and budgets.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | UUID | Primary key |
+| owner_id | UUID | References auth.users(id), owner of the category |
+| name | TEXT | Display name of the category |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+
+**Design notes:**
+- Categories are flat (no hierarchy in MVP)
+- Savings goals are normal categories with a target value (handled in budgets table)
+- RLS ensures users can only access their own categories
