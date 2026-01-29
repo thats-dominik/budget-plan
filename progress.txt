@@ -12,6 +12,9 @@
 - Account type exported from actions.ts for use in UI components
 - Offline queue stored in IndexedDB at `src/lib/offline-queue.ts` - use for local caching
 - Use `useSyncExternalStore` for browser APIs (online status, etc.) instead of useState + useEffect
+- Global navigation: NavBar component in `src/components/nav-bar.tsx` with desktop top nav + mobile bottom nav
+- Navigation uses `usePathname()` to highlight current page; hidden on /login
+- Page layout pattern: main content with `pb-16 md:pb-0` to account for mobile bottom nav
 
 ---
 
@@ -306,5 +309,28 @@
   - Use `max-w-2xl mx-auto` container for all content pages
   - All list pages already had empty states from previous stories
   - TypeScript and ESLint pass without errors
+
+---
+
+## 2026-01-29 - UX-01
+
+- What was implemented: Global navigation menu visible on desktop and mobile
+- Files changed:
+  - Created `src/components/nav-bar.tsx` - Client component with desktop top nav and mobile bottom nav
+  - Created `src/app/settings/page.tsx` - Placeholder settings page
+  - Updated `src/app/layout.tsx` - Added NavBar component and padding for mobile bottom nav
+  - Updated `src/app/page.tsx` - Now redirects to /dashboard
+  - Updated `src/app/accounts/accounts-list.tsx` - Removed "Zurück" link
+  - Updated `src/app/categories/categories-list.tsx` - Removed "Zurück" link
+  - Updated `src/app/transactions/transactions-list.tsx` - Removed "Zurück" link
+  - Updated `src/app/budgets/budgets-list.tsx` - Removed "Zurück" link
+  - Updated `src/app/dashboard/page.tsx` - Removed "Zurück" link
+  - Updated `src/app/import/page.tsx` - Removed "Zurück" link
+- **Learnings for future iterations:**
+  - Use `usePathname()` hook to get current route for active state highlighting
+  - Desktop nav: top bar with horizontal links; Mobile nav: fixed bottom bar with icons
+  - Hide nav on specific routes (like /login) by checking pathname in component
+  - Use `pb-16 md:pb-0` on main content wrapper to account for mobile bottom nav height
+  - lucide-react icons already available in project for navigation icons
 
 ---
