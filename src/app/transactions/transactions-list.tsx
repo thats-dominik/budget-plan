@@ -1,12 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { Plus, Pencil, Trash2 } from "lucide-react"
+import { Plus, Pencil, Trash2, WifiOff, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { TransactionForm } from "./transaction-form"
-import { deleteTransaction, type Transaction, type TransactionWithRelations } from "./actions"
+import { type Transaction, type TransactionWithRelations } from "./actions"
 import { type Account } from "@/app/accounts/actions"
 import { type Category } from "@/app/categories/actions"
+import { useOfflineTransactions } from "@/hooks/use-offline-transactions"
 
 type TransactionsListProps = {
   transactions: TransactionWithRelations[]
@@ -38,14 +39,17 @@ export function TransactionsList({
 }: TransactionsListProps) {
   const [formOpen, setFormOpen] = useState(false)
   const [editTransaction, setEditTransaction] = useState<Transaction | null>(null)
+  const { isOnline, pendingCount, isSyncing, sync, remove } = useOfflineTransactions()
 
   async function handleDelete(id: string) {
     if (!confirm("Möchtest du diese Transaktion wirklich löschen?")) {
       return
     }
-    const result = await deleteTransaction(id)
+    const result = await remove(id)
     if (result.error) {
       alert(result.error)
+    } else if (result.offline) {
+      alert("Transaktion wird gelöscht, sobald du wieder online bist.")
     }
   }
 
@@ -72,6 +76,16 @@ export function TransactionsList({
     }
   }
 
+  async function handleSync() {
+    const result = await sync()
+    if (result.processed > 0) {
+      alert(`${result.processed} Transaktion(en) synchronisiert.`)
+    }
+    if (result.failed > 0) {
+      alert(`${result.failed} Transaktion(en) konnten nicht synchronisiert werden.`)
+    }
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -81,6 +95,35 @@ export function TransactionsList({
           Neue Transaktion
         </Button>
       </div>
+
+      {/* Offline status banner */}
+      {(!isOnline || pendingCount > 0) && (
+        <div
+          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm ${
+            isOnline ? "bg-yellow-900/30 text-yellow-200" : "bg-red-900/30 text-red-200"
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            <WifiOff className="h-4 w-4" />
+            {!isOnline ? (
+              <span>Offline - Änderungen werden lokal gespeichert</span>
+            ) : (
+              <span>{pendingCount} ausstehende Änderung(en)</span>
+            )}
+          </div>
+          {isOnline && pendingCount > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleSync}
+              disabled={isSyncing}
+              className="h-7 px-2"
+            >
+              <RefreshCw className={`h-4 w-4 ${isSyncing ? "animate-spin" : ""}`} />
+            </Button>
+          )}
+        </div>
+      )}
 
       {transactions.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">

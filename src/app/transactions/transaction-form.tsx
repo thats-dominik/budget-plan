@@ -19,9 +19,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { createTransaction, updateTransaction, type Transaction } from "./actions"
+import { type Transaction } from "./actions"
 import { type Account } from "@/app/accounts/actions"
 import { type Category } from "@/app/categories/actions"
+import { useOfflineTransactions } from "@/hooks/use-offline-transactions"
 
 type TransactionFormProps = {
   open: boolean
@@ -39,6 +40,7 @@ export function TransactionForm({
   editTransaction,
 }: TransactionFormProps) {
   const today = new Date().toISOString().split("T")[0]
+  const { create, update, isOnline } = useOfflineTransactions()
 
   const [accountId, setAccountId] = useState(editTransaction?.account_id ?? "")
   const [categoryId, setCategoryId] = useState(editTransaction?.category_id ?? "")
@@ -61,28 +63,36 @@ export function TransactionForm({
     setError(null)
     setLoading(true)
 
-    const formData = new FormData()
-    formData.set("account_id", accountId)
-    formData.set("category_id", categoryId === "none" ? "" : categoryId)
-    formData.set("date", date)
-    formData.set("payee", payee)
-    formData.set("inflow", inflow || "0")
-    formData.set("outflow", outflow || "0")
-    formData.set("note", note)
-
-    if (isEditing) {
-      formData.set("id", editTransaction.id)
+    const data = {
+      account_id: accountId,
+      category_id: categoryId === "none" ? null : (categoryId || null),
+      date,
+      payee: payee?.trim() || null,
+      inflow: parseFloat(inflow) || 0,
+      outflow: parseFloat(outflow) || 0,
+      note: note?.trim() || null,
     }
 
-    const result = isEditing
-      ? await updateTransaction(formData)
-      : await createTransaction(formData)
+    let result
+    if (isEditing) {
+      result = await update({ id: editTransaction.id, ...data })
+    } else {
+      result = await create(data)
+    }
 
     setLoading(false)
 
-    if (result.error) {
-      setError(result.error)
+    if (!result.success) {
+      setError(result.error || "Ein Fehler ist aufgetreten")
       return
+    }
+
+    if (result.offline) {
+      // Show feedback that it was saved offline
+      alert(isEditing
+        ? "Änderung wurde lokal gespeichert und wird synchronisiert, sobald du wieder online bist."
+        : "Transaktion wurde lokal gespeichert und wird synchronisiert, sobald du wieder online bist."
+      )
     }
 
     resetForm()
@@ -126,6 +136,11 @@ export function TransactionForm({
             {isEditing
               ? "Ändere die Transaktionsdaten."
               : "Erstelle eine neue Transaktion."}
+            {!isOnline && (
+              <span className="block text-yellow-500 mt-1">
+                Du bist offline. Änderungen werden lokal gespeichert.
+              </span>
+            )}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
