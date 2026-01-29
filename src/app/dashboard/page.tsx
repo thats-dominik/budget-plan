@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { getDashboardSummary, getSpendingByCategory } from "./actions"
 import { SpendingChart } from "./spending-chart"
 
@@ -19,12 +18,6 @@ export default async function DashboardPage() {
     <main className="min-h-screen p-4 max-w-2xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <Link
-          href="/"
-          className="text-sm text-muted-foreground hover:text-foreground"
-        >
-          Zurück
-        </Link>
       </div>
 
       {/* Total Assets Card */}

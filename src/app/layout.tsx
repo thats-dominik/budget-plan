@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
+import { NavBar } from "@/components/nav-bar";
 
 export const metadata: Metadata = {
   title: "Budget Planner",
@@ -32,7 +33,8 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <ServiceWorkerRegister />
-        {children}
+        <NavBar />
+        <div className="pb-16 md:pb-0">{children}</div>
       </body>
     </html>
   );
