@@ -1,0 +1,248 @@
+{
+  "project": "Budget Planner",
+  "branchName": "ralph/budget-planner-mvp",
+  "description": "MVP for a personal budget planner (Next.js + Supabase) with offline-first light, manual transactions, budgets and charts.",
+  "userStories": [
+    {
+      "id": "ST-01",
+      "title": "Project and tech baseline",
+      "description": "As a developer, I need a consistent project baseline so the app can be built story-by-story.",
+      "acceptanceCriteria": [
+        "Use src/app as the only App Router root (no duplicate root app/)",
+        "Supabase client and server helpers exist under src/lib/supabase",
+        "Env vars are referenced but not hardcoded",
+        "Typecheck and lint pass"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "No feature work beyond baseline setup."
+    },
+    {
+      "id": "ST-02",
+      "title": "Simple login",
+      "description": "As a user, I can sign in with Supabase Auth to access the app.",
+      "acceptanceCriteria": [
+        "Login page exists at /login",
+        "Uses Supabase Auth (email/password is enough for MVP)",
+        "Unauthenticated users are redirected to /login",
+        "Verify in browser"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "No sign-up UI unless required by Supabase flow."
+    },
+    {
+      "id": "ST-03",
+      "title": "Accounts data model",
+      "description": "As a developer, I need accounts stored in Supabase with RLS so users only access their own data.",
+      "acceptanceCriteria": [
+        "accounts table exists with owner_id, name, parent_id, created_at",
+        "RLS enabled with owner-based policies",
+        "Schema changes documented in repo"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Follow PRD: all accounts are identical; hierarchy is user-defined."
+    },
+    {
+      "id": "ST-04",
+      "title": "Accounts UI (including folders)",
+      "description": "As a user, I can create and organize accounts with parent/child relationships.",
+      "acceptanceCriteria": [
+        "Accounts list page exists",
+        "Create/edit account form supports optional parent selection",
+        "Tree-like display shows parent/child",
+        "Verify in browser"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "No account types; just name + hierarchy."
+    },
+    {
+      "id": "ST-05",
+      "title": "Categories data model",
+      "description": "As a developer, I need categories stored in Supabase with RLS.",
+      "acceptanceCriteria": [
+        "categories table exists with owner_id, name, created_at",
+        "RLS enabled with owner-based policies",
+        "Schema changes documented in repo"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "Flat categories only."
+    },
+    {
+      "id": "ST-06",
+      "title": "Categories UI",
+      "description": "As a user, I can manage categories via a modal or popup.",
+      "acceptanceCriteria": [
+        "Categories list + create/edit/delete",
+        "Modal or popup for edits",
+        "Verify in browser"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "Use simple UI; no hierarchy."
+    },
+    {
+      "id": "ST-07",
+      "title": "Transactions data model",
+      "description": "As a developer, I need transactions stored in Supabase with RLS.",
+      "acceptanceCriteria": [
+        "transactions table exists with owner_id, account_id, category_id, date, payee, inflow, outflow, note, created_at",
+        "RLS enabled with owner-based policies",
+        "Schema changes documented in repo"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "Transactions are the source of truth."
+    },
+    {
+      "id": "ST-08",
+      "title": "Transactions UI (CRUD)",
+      "description": "As a user, I can create, edit, and delete transactions.",
+      "acceptanceCriteria": [
+        "Transactions page with list",
+        "Create/edit/delete flows",
+        "Account and category selection",
+        "Verify in browser"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "No auto-import."
+    },
+    {
+      "id": "ST-09",
+      "title": "Budgets data model",
+      "description": "As a developer, I need budgets stored per category and period.",
+      "acceptanceCriteria": [
+        "budgets table exists with owner_id, category_id, period_start, period_end, target_amount",
+        "RLS enabled with owner-based policies",
+        "Schema changes documented in repo"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "Budgets are target values only."
+    },
+    {
+      "id": "ST-10",
+      "title": "Budgets UI",
+      "description": "As a user, I can set budget targets per category for a period.",
+      "acceptanceCriteria": [
+        "Budget period selector",
+        "Per-category target input",
+        "Save and load budgets for period",
+        "Verify in browser"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": "Negative budgets allowed."
+    },
+    {
+      "id": "ST-11",
+      "title": "Budget calculations",
+      "description": "As a user, I can see spend vs target per category.",
+      "acceptanceCriteria": [
+        "Calculate totals from transactions for selected period",
+        "Show over/under status per category",
+        "Verify in browser"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": "No ready-to-assign."
+    },
+    {
+      "id": "ST-12",
+      "title": "Budget overview",
+      "description": "As a user, I can see a period summary across categories.",
+      "acceptanceCriteria": [
+        "Period summary view",
+        "Clear totals and variance",
+        "Verify in browser"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": "Keep UI minimal."
+    },
+    {
+      "id": "ST-13",
+      "title": "Dashboard summary",
+      "description": "As a user, I can see overall balances and key KPIs.",
+      "acceptanceCriteria": [
+        "Dashboard page exists",
+        "Total assets summary based on accounts/transactions",
+        "Verify in browser"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": "Mobile-first layout."
+    },
+    {
+      "id": "ST-14",
+      "title": "Charts",
+      "description": "As a user, I can view charts for spending and budget progress.",
+      "acceptanceCriteria": [
+        "Use Recharts to render at least 1 spending chart",
+        "Charts render on dashboard",
+        "Verify in browser"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": "No complex analytics."
+    },
+    {
+      "id": "ST-15",
+      "title": "Offline support (light)",
+      "description": "As a user, I can create entries offline and sync later.",
+      "acceptanceCriteria": [
+        "Offline create/edit for transactions at minimum",
+        "Local queue or cache for offline writes",
+        "Sync on reconnect (last write wins)",
+        "Verify in browser"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": "Keep scope minimal."
+    },
+    {
+      "id": "ST-16",
+      "title": "CSV import (YNAB)",
+      "description": "As a user, I can import YNAB CSV into transactions.",
+      "acceptanceCriteria": [
+        "Import UI for CSV",
+        "Map required fields and create transactions",
+        "Verify in browser"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": "No automatic mapping beyond YNAB format."
+    },
+    {
+      "id": "ST-17",
+      "title": "PWA install",
+      "description": "As a user, I can install the web app on iPhone home screen.",
+      "acceptanceCriteria": [
+        "PWA manifest present",
+        "Service worker registered",
+        "Installable on iOS",
+        "Verify in browser"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": "No push notifications required."
+    },
+    {
+      "id": "ST-18",
+      "title": "Polish",
+      "description": "As a user, the app feels stable and consistent.",
+      "acceptanceCriteria": [
+        "Visual consistency across pages",
+        "Basic empty states",
+        "No obvious console errors"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": "No new features."
+    }
+  ]
+}
