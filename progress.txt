@@ -6,6 +6,21 @@
 - Clean .next directory if you see stale TypeScript errors after restructuring
 - shadcn/ui is installed with new-york style; components in `src/components/ui/`
 - Middleware at `src/middleware.ts` handles auth redirects (unauthenticated → /login)
+- SQL migrations stored in `supabase/migrations/` with timestamp prefix (YYYYMMDDHHMMSS)
+- RLS pattern: Enable RLS + create SELECT/INSERT/UPDATE/DELETE policies using `auth.uid() = owner_id`
+
+---
+
+## 2026-01-29 - ST-03
+
+- What was implemented: Accounts data model with RLS policies
+- Files changed:
+  - Created `supabase/migrations/20260129000001_create_accounts_table.sql` - accounts table + RLS
+  - Created `supabase/README.md` - Schema documentation
+- **Learnings for future iterations:**
+  - Use `IF NOT EXISTS` for CREATE TABLE/INDEX to make migrations idempotent
+  - Self-referential FK (parent_id) uses `ON DELETE SET NULL` to preserve children when parent deleted
+  - Supabase RLS uses `auth.uid()` to get current user's ID
 
 ---
 

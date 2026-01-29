@@ -41,7 +41,7 @@
         "Schema changes documented in repo"
       ],
       "priority": 3,
-      "passes": false,
+      "passes": true,
       "notes": "Follow PRD: all accounts are identical; hierarchy is user-defined."
     },
     {
