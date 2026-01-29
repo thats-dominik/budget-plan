@@ -1,8 +1,18 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="min-h-screen p-4">
       <h1 className="text-2xl font-bold">Budget Planner</h1>
-      <p className="text-gray-400 mt-2">Personal budget and wealth planner</p>
+      <p className="text-muted-foreground mt-2">Personal budget and wealth planner</p>
+      <nav className="mt-6">
+        <Link
+          href="/accounts"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          Konten verwalten
+        </Link>
+      </nav>
     </main>
   );
 }
