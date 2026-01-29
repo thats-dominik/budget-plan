@@ -252,3 +252,20 @@
   - Offline queue uses local IDs (`local_${timestamp}_${random}`) to avoid conflicts with server IDs
 
 ---
+
+## 2026-01-29 - ST-16
+
+- What was implemented: CSV import for YNAB exports
+- Files changed:
+  - Created `src/app/import/page.tsx` - Server component loading accounts and categories
+  - Created `src/app/import/actions.ts` - Server action for batch importing transactions
+  - Created `src/app/import/import-form.tsx` - Client component with CSV parsing, mapping UI, and preview
+  - Updated `src/app/page.tsx` - Added navigation link to import page
+- **Learnings for future iterations:**
+  - YNAB CSV format: Date, Payee, Category, Memo, Outflow, Inflow (or single Amount column)
+  - CSV parsing needs to handle quoted fields with commas inside
+  - Support multiple date formats: ISO (YYYY-MM-DD), US (MM/DD/YYYY), European (DD.MM.YYYY)
+  - parseAmount handles currency symbols, spaces, and comma vs dot decimal separators
+  - Account mapping is required; category mapping is optional (unmapped = null)
+
+---
