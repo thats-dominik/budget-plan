@@ -122,3 +122,20 @@
   - Server helper uses async cookies() from next/headers
 
 ---
+
+## 2026-01-29 - ST-08
+
+- What was implemented: Transactions UI with list view, create/edit/delete via dialog
+- Files changed:
+  - Created `src/app/transactions/page.tsx` - Server component fetching transactions, accounts, categories
+  - Created `src/app/transactions/actions.ts` - Server actions for CRUD operations
+  - Created `src/app/transactions/transactions-list.tsx` - Client component with list display
+  - Created `src/app/transactions/transaction-form.tsx` - Dialog form with all fields
+  - Updated `src/app/page.tsx` - Added navigation link to transactions
+- **Learnings for future iterations:**
+  - Transactions reference multiple entities (accounts, categories) - use Supabase joins with `.select('*, accounts(name), categories(name)')`
+  - TransactionWithRelations type extends Transaction with joined relation fields
+  - When editing a transaction with relations, explicitly map fields rather than destructuring to avoid lint warnings
+  - Transaction type exported from actions.ts for use in client components (same pattern as Account, Category)
+
+---
