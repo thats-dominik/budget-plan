@@ -4,12 +4,13 @@ import { useState } from "react"
 import { Plus, Trash2, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BudgetForm } from "./budget-form"
-import { deleteBudget, type BudgetWithCategory } from "./actions"
+import { deleteBudget, type BudgetWithCategory, type CategorySpending } from "./actions"
 import { type Category } from "@/app/categories/actions"
 
 type BudgetsListProps = {
   budgets: BudgetWithCategory[]
   categories: Category[]
+  spending: CategorySpending[]
   periodStart: string
   periodEnd: string
 }
@@ -40,10 +41,17 @@ function formatAmount(amount: number): string {
 export function BudgetsList({
   budgets,
   categories,
+  spending,
   periodStart,
   periodEnd,
 }: BudgetsListProps) {
   const [formOpen, setFormOpen] = useState(false)
+
+  // Create a map of category spending for quick lookup
+  const spendingMap = new Map<string, CategorySpending>()
+  for (const s of spending) {
+    spendingMap.set(s.category_id, s)
+  }
 
   async function handleDelete(id: string) {
     if (!confirm("Möchtest du dieses Budget wirklich löschen?")) {
@@ -108,28 +116,67 @@ export function BudgetsList({
         </div>
       ) : (
         <div className="border rounded-lg divide-y">
-          {budgets.map((budget) => (
-            <div
-              key={budget.id}
-              className="group flex items-center gap-2 py-3 px-4"
-            >
-              <span className="flex-1 text-sm">
-                {budget.categories?.name ?? "Kategorie gelöscht"}
-              </span>
-              <span className="text-sm font-mono">
-                {formatAmount(budget.target_amount)}
-              </span>
-              <div className="opacity-0 group-hover:opacity-100 flex gap-1">
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  onClick={() => handleDelete(budget.id)}
-                >
-                  <Trash2 className="h-3 w-3" />
-                </Button>
+          {budgets.map((budget) => {
+            const categorySpending = spendingMap.get(budget.category_id)
+            const spent = categorySpending?.net_spending ?? 0
+            const target = budget.target_amount
+            const remaining = target - spent
+            const isOver = remaining < 0
+            const isUnder = remaining > 0
+
+            return (
+              <div
+                key={budget.id}
+                className="group py-3 px-4"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="flex-1 text-sm font-medium">
+                    {budget.categories?.name ?? "Kategorie gelöscht"}
+                  </span>
+                  <div className="opacity-0 group-hover:opacity-100 flex gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => handleDelete(budget.id)}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between mt-1 text-sm">
+                  <span className="text-muted-foreground">
+                    {formatAmount(spent)} / {formatAmount(target)}
+                  </span>
+                  <span
+                    className={
+                      isOver
+                        ? "text-red-500 font-medium"
+                        : isUnder
+                          ? "text-green-500"
+                          : "text-muted-foreground"
+                    }
+                  >
+                    {isOver
+                      ? `${formatAmount(Math.abs(remaining))} über`
+                      : isUnder
+                        ? `${formatAmount(remaining)} übrig`
+                        : "Genau im Budget"}
+                  </span>
+                </div>
+                {/* Progress bar */}
+                <div className="mt-2 h-2 bg-muted rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      isOver ? "bg-red-500" : "bg-primary"
+                    }`}
+                    style={{
+                      width: `${Math.min(100, target > 0 ? (spent / target) * 100 : spent > 0 ? 100 : 0)}%`,
+                    }}
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
 

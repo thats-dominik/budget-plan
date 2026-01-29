@@ -103,6 +103,70 @@ export async function upsertBudget(formData: FormData) {
   return { success: true }
 }
 
+export type CategorySpending = {
+  category_id: string
+  category_name: string
+  total_inflow: number
+  total_outflow: number
+  net_spending: number
+}
+
+export async function getCategorySpendingForPeriod(
+  periodStart: string,
+  periodEnd: string
+): Promise<CategorySpending[]> {
+  const supabase = await createClient()
+
+  // Get all transactions for the period with their categories
+  const { data: transactions, error } = await supabase
+    .from("transactions")
+    .select("category_id, inflow, outflow, categories(name)")
+    .gte("date", periodStart)
+    .lte("date", periodEnd)
+    .not("category_id", "is", null)
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  // Aggregate by category
+  const spendingMap = new Map<
+    string,
+    { name: string; inflow: number; outflow: number }
+  >()
+
+  for (const tx of transactions ?? []) {
+    if (!tx.category_id) continue
+    // Supabase returns single relation as object, not array (cast via unknown due to type inference)
+    const categories = tx.categories as unknown as { name: string } | null
+    const categoryName = categories?.name ?? "Unbekannt"
+    const existing = spendingMap.get(tx.category_id)
+    if (existing) {
+      existing.inflow += parseFloat(String(tx.inflow)) || 0
+      existing.outflow += parseFloat(String(tx.outflow)) || 0
+    } else {
+      spendingMap.set(tx.category_id, {
+        name: categoryName,
+        inflow: parseFloat(String(tx.inflow)) || 0,
+        outflow: parseFloat(String(tx.outflow)) || 0,
+      })
+    }
+  }
+
+  const result: CategorySpending[] = []
+  for (const [categoryId, data] of spendingMap) {
+    result.push({
+      category_id: categoryId,
+      category_name: data.name,
+      total_inflow: data.inflow,
+      total_outflow: data.outflow,
+      net_spending: data.outflow - data.inflow, // Positive = spent, negative = gained
+    })
+  }
+
+  return result
+}
+
 export async function deleteBudget(id: string) {
   if (!id) {
     return { error: "Budget nicht gefunden" }

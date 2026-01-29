@@ -1,4 +1,4 @@
-import { getBudgetsForPeriod } from "./actions"
+import { getBudgetsForPeriod, getCategorySpendingForPeriod } from "./actions"
 import { getCategories } from "@/app/categories/actions"
 import { BudgetsList } from "./budgets-list"
 
@@ -25,9 +25,10 @@ export default async function BudgetsPage({ searchParams }: Props) {
   const periodStart = params.start ?? defaultPeriod.start
   const periodEnd = params.end ?? defaultPeriod.end
 
-  const [budgets, categories] = await Promise.all([
+  const [budgets, categories, spending] = await Promise.all([
     getBudgetsForPeriod(periodStart, periodEnd),
     getCategories(),
+    getCategorySpendingForPeriod(periodStart, periodEnd),
   ])
 
   return (
@@ -35,6 +36,7 @@ export default async function BudgetsPage({ searchParams }: Props) {
       <BudgetsList
         budgets={budgets}
         categories={categories}
+        spending={spending}
         periodStart={periodStart}
         periodEnd={periodEnd}
       />
