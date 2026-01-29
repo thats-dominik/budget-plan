@@ -14,7 +14,7 @@
         "Typecheck and lint pass"
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "notes": "No feature work beyond baseline setup."
     },
     {

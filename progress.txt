@@ -1,0 +1,24 @@
+## Codebase Patterns
+- Use `@/*` path alias to import from `src/*` (configured in tsconfig.json)
+- Supabase client helper at `src/lib/supabase/client.ts` for browser usage
+- Supabase server helper at `src/lib/supabase/server.ts` for server components/actions
+- Dark theme is default (--background: #0a0a0a, --foreground: #ededed)
+- Clean .next directory if you see stale TypeScript errors after restructuring
+
+---
+
+## 2026-01-29 - ST-01
+
+- What was implemented: Project and tech baseline setup
+- Files changed:
+  - Deleted duplicate `app/` directory at project root
+  - Created `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`
+  - Implemented `src/lib/supabase/client.ts` with createBrowserClient
+  - Implemented `src/lib/supabase/server.ts` with createServerClient
+  - Updated `tsconfig.json` path alias from `./*` to `./src/*`
+- **Learnings for future iterations:**
+  - The `.next` directory may contain stale type references after restructuring - delete it to fix phantom TS errors
+  - Supabase SSR uses @supabase/ssr package with createBrowserClient and createServerClient
+  - Server helper uses async cookies() from next/headers
+
+---
