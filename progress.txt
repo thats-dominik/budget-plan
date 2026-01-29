@@ -10,6 +10,8 @@
 - RLS pattern: Enable RLS + create SELECT/INSERT/UPDATE/DELETE policies using `auth.uid() = owner_id`
 - Server actions pattern: Export from `actions.ts`, use `revalidatePath()` after mutations
 - Account type exported from actions.ts for use in UI components
+- Offline queue stored in IndexedDB at `src/lib/offline-queue.ts` - use for local caching
+- Use `useSyncExternalStore` for browser APIs (online status, etc.) instead of useState + useEffect
 
 ---
 
@@ -229,5 +231,24 @@
   - Horizontal bar chart with `layout="vertical"` is good for category comparisons
   - Net spending calculation: outflow - inflow (filter to only positive values for spending chart)
   - Use Promise.all to fetch multiple data sources in parallel on server component
+
+---
+
+## 2026-01-29 - ST-15
+
+- What was implemented: Offline support (light) for transactions
+- Files changed:
+  - Created `src/lib/offline-queue.ts` - IndexedDB wrapper for storing pending transactions
+  - Created `src/lib/offline-sync.ts` - Sync service to process queue on reconnect
+  - Created `src/hooks/use-online-status.ts` - Hook to detect online/offline status using useSyncExternalStore
+  - Created `src/hooks/use-offline-transactions.ts` - Combined hook for offline-aware CRUD operations
+  - Updated `src/app/transactions/transactions-list.tsx` - Added offline status banner and sync button
+  - Updated `src/app/transactions/transaction-form.tsx` - Uses offline-aware create/update functions
+- **Learnings for future iterations:**
+  - Use `useSyncExternalStore` for browser APIs like `navigator.onLine` to avoid lint errors about setState in effects
+  - IndexedDB operations require async/await patterns - wrap in Promises for cleaner API
+  - Use refs (`isSyncingRef`) to track state across effect runs without triggering re-renders
+  - Last write wins strategy: process queue items by timestamp order (oldest first)
+  - Offline queue uses local IDs (`local_${timestamp}_${random}`) to avoid conflicts with server IDs
 
 ---
