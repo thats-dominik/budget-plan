@@ -139,3 +139,18 @@
   - Transaction type exported from actions.ts for use in client components (same pattern as Account, Category)
 
 ---
+
+## 2026-01-29 - ST-09
+
+- What was implemented: Budgets data model with RLS policies
+- Files changed:
+  - Created `supabase/migrations/20260129000004_create_budgets_table.sql` - budgets table + RLS
+  - Updated `supabase/README.md` - Added budgets schema documentation
+- **Learnings for future iterations:**
+  - Budgets use NUMERIC(19,4) for target_amount (same as transactions for monetary consistency)
+  - Added unique constraint on (owner_id, category_id, period_start, period_end) to prevent duplicate budgets
+  - Added check constraint to ensure period_start <= period_end
+  - Deleting a category cascades to delete its budgets (different from transactions which SET NULL)
+  - Same RLS pattern applies: 4 policies for SELECT/INSERT/UPDATE/DELETE using `auth.uid() = owner_id`
+
+---

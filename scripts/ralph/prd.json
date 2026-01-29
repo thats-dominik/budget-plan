@@ -121,7 +121,7 @@
         "Schema changes documented in repo"
       ],
       "priority": 9,
-      "passes": false,
+      "passes": true,
       "notes": "Budgets are target values only."
     },
     {
