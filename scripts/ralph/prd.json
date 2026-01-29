@@ -187,7 +187,7 @@
         "Verify in browser"
       ],
       "priority": 14,
-      "passes": false,
+      "passes": true,
       "notes": "No complex analytics."
     },
     {

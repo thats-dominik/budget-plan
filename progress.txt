@@ -214,3 +214,20 @@
   - formatCurrency using `Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" })` for German locale
 
 ---
+
+## 2026-01-29 - ST-14
+
+- What was implemented: Spending chart using Recharts on dashboard
+- Files changed:
+  - Updated `src/app/dashboard/actions.ts` - Added `getSpendingByCategory` function and `CategorySpending` type
+  - Created `src/app/dashboard/spending-chart.tsx` - Client component with horizontal bar chart
+  - Updated `src/app/dashboard/page.tsx` - Integrated spending chart section
+  - Updated `package.json` - Added recharts dependency
+- **Learnings for future iterations:**
+  - Recharts requires "use client" directive since it uses hooks
+  - Use ResponsiveContainer to make charts fill available width
+  - Horizontal bar chart with `layout="vertical"` is good for category comparisons
+  - Net spending calculation: outflow - inflow (filter to only positive values for spending chart)
+  - Use Promise.all to fetch multiple data sources in parallel on server component
+
+---
