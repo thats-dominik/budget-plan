@@ -13,6 +13,18 @@
 
 ---
 
+## 2026-01-29 - ST-05
+
+- What was implemented: Categories data model with RLS policies
+- Files changed:
+  - Created `supabase/migrations/20260129000002_create_categories_table.sql` - categories table + RLS
+  - Updated `supabase/README.md` - Added categories schema documentation
+- **Learnings for future iterations:**
+  - Categories are simpler than accounts (no parent_id hierarchy)
+  - Same RLS pattern applies: 4 policies for SELECT/INSERT/UPDATE/DELETE using `auth.uid() = owner_id`
+
+---
+
 ## 2026-01-29 - ST-04
 
 - What was implemented: Accounts UI with tree display, create/edit/delete functionality

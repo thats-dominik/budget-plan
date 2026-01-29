@@ -68,7 +68,7 @@
         "Schema changes documented in repo"
       ],
       "priority": 5,
-      "passes": false,
+      "passes": true,
       "notes": "Flat categories only."
     },
     {
