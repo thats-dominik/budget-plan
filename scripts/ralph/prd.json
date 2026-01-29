@@ -269,7 +269,7 @@
         "Verify in browser"
       ],
       "priority": 20,
-      "passes": false,
+      "passes": true,
       "notes": "Focus on layout and visual hierarchy only."
     },
     {

@@ -334,3 +334,17 @@
   - lucide-react icons already available in project for navigation icons
 
 ---
+
+## 2026-01-30 - UX-02
+
+- What was implemented: Desktop landing and layout refinement for dashboard
+- Files changed:
+  - Updated `src/app/dashboard/page.tsx` - Restructured layout with grid system and quick actions
+- **Learnings for future iterations:**
+  - Use `max-w-5xl` instead of `max-w-2xl` for pages that benefit from wider desktop layouts
+  - Quick action cards using `grid grid-cols-3` pattern with Link components and lucide-react icons
+  - Responsive two-column grid: `grid md:grid-cols-2 gap-6` keeps single column on mobile
+  - Import lucide-react icons directly in server components (no "use client" needed for static icons)
+  - Total assets font size can scale: `text-3xl md:text-4xl` for desktop emphasis
+
+---
