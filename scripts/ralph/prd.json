@@ -28,7 +28,7 @@
         "Verify in browser"
       ],
       "priority": 2,
-      "passes": false,
+      "passes": true,
       "notes": "No sign-up UI unless required by Supabase flow."
     },
     {

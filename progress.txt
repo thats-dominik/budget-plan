@@ -2,8 +2,28 @@
 - Use `@/*` path alias to import from `src/*` (configured in tsconfig.json)
 - Supabase client helper at `src/lib/supabase/client.ts` for browser usage
 - Supabase server helper at `src/lib/supabase/server.ts` for server components/actions
-- Dark theme is default (--background: #0a0a0a, --foreground: #ededed)
+- Dark theme is default (`<html className="dark">` in layout.tsx)
 - Clean .next directory if you see stale TypeScript errors after restructuring
+- shadcn/ui is installed with new-york style; components in `src/components/ui/`
+- Middleware at `src/middleware.ts` handles auth redirects (unauthenticated → /login)
+
+---
+
+## 2026-01-29 - ST-02
+
+- What was implemented: Simple login with Supabase Auth
+- Files changed:
+  - Created `src/app/login/page.tsx` - Login page with email/password form
+  - Created `src/middleware.ts` - Auth middleware for redirecting unauthenticated users
+  - Updated `src/app/layout.tsx` - Added `dark` class to html element
+  - Updated `src/app/globals.css` - shadcn/ui CSS variables
+  - Created `src/lib/utils.ts` - cn() utility from shadcn
+  - Created `src/components/ui/button.tsx`, `card.tsx`, `input.tsx`, `label.tsx`
+  - Added `components.json` for shadcn/ui config
+- **Learnings for future iterations:**
+  - shadcn/ui init creates light theme by default; must add `className="dark"` to html element
+  - Next.js 16 shows deprecation warning for middleware (use "proxy" instead) but middleware still works
+  - Supabase middleware pattern: create client with cookie getAll/setAll, call getUser(), then redirect
 
 ---
 
