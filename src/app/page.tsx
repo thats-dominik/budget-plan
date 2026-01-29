@@ -18,6 +18,12 @@ export default function Home() {
         >
           Kategorien verwalten
         </Link>
+        <Link
+          href="/transactions"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          Transaktionen verwalten
+        </Link>
       </nav>
     </main>
   );
