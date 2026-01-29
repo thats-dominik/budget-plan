@@ -13,6 +13,24 @@
 
 ---
 
+## 2026-01-29 - ST-10
+
+- What was implemented: Budgets UI with period selector and per-category budget input
+- Files changed:
+  - Created `src/app/budgets/page.tsx` - Server component fetching budgets and categories for period
+  - Created `src/app/budgets/actions.ts` - Server actions for upsert and delete operations
+  - Created `src/app/budgets/budgets-list.tsx` - Client component with period navigation
+  - Created `src/app/budgets/budget-form.tsx` - Dialog form for adding budget targets
+  - Updated `src/app/page.tsx` - Added navigation link to budgets
+- **Learnings for future iterations:**
+  - Budgets use upsert pattern: check if budget exists for category+period, then update or insert accordingly
+  - Period selector uses month navigation with URL query params (start, end)
+  - BudgetWithCategory type joins with categories table for display
+  - Available categories are filtered to exclude those with existing budgets for the period
+  - Negative budgets are allowed as per PRD requirements
+
+---
+
 ## 2026-01-29 - ST-07
 
 - What was implemented: Transactions data model with RLS policies
