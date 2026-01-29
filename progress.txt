@@ -8,6 +8,28 @@
 - Middleware at `src/middleware.ts` handles auth redirects (unauthenticated → /login)
 - SQL migrations stored in `supabase/migrations/` with timestamp prefix (YYYYMMDDHHMMSS)
 - RLS pattern: Enable RLS + create SELECT/INSERT/UPDATE/DELETE policies using `auth.uid() = owner_id`
+- Server actions pattern: Export from `actions.ts`, use `revalidatePath()` after mutations
+- Account type exported from actions.ts for use in UI components
+
+---
+
+## 2026-01-29 - ST-04
+
+- What was implemented: Accounts UI with tree display, create/edit/delete functionality
+- Files changed:
+  - Created `src/app/accounts/page.tsx` - Server component fetching accounts
+  - Created `src/app/accounts/actions.ts` - Server actions for CRUD operations
+  - Created `src/app/accounts/accounts-list.tsx` - Client component with tree display
+  - Created `src/app/accounts/account-form.tsx` - Dialog form with parent selection
+  - Created `src/components/ui/dialog.tsx` - shadcn/ui Dialog component
+  - Created `src/components/ui/select.tsx` - shadcn/ui Select component
+  - Updated `src/app/page.tsx` - Added navigation link to accounts
+  - Added `@radix-ui/react-dialog` and `@radix-ui/react-select` packages
+- **Learnings for future iterations:**
+  - Tree building: Create map of nodes first, then build parent-child relationships in second pass
+  - Prevent circular references in parent selection by computing descendants recursively
+  - Use `revalidatePath()` in server actions to refresh server component data after mutations
+  - Export types from actions.ts for use in client components
 
 ---
 
