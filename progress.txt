@@ -13,6 +13,21 @@
 
 ---
 
+## 2026-01-29 - ST-07
+
+- What was implemented: Transactions data model with RLS policies
+- Files changed:
+  - Created `supabase/migrations/20260129000003_create_transactions_table.sql` - transactions table + RLS
+  - Updated `supabase/README.md` - Added transactions schema documentation
+- **Learnings for future iterations:**
+  - Transactions reference both accounts and categories with different FK behaviors:
+    - account_id: ON DELETE CASCADE (delete transactions when account is deleted)
+    - category_id: ON DELETE SET NULL (preserve transactions when category is deleted)
+  - Use NUMERIC(19,4) for monetary values to avoid floating-point precision issues
+  - Additional indexes on date, account_id, category_id for efficient queries
+
+---
+
 ## 2026-01-29 - ST-06
 
 - What was implemented: Categories UI with list view, create/edit/delete via dialog

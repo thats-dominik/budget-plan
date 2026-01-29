@@ -94,7 +94,7 @@
         "Schema changes documented in repo"
       ],
       "priority": 7,
-      "passes": false,
+      "passes": true,
       "notes": "Transactions are the source of truth."
     },
     {
