@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Plus, Pencil, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CategoryForm } from "./category-form"
@@ -38,8 +39,16 @@ export function CategoriesList({ categories }: CategoriesListProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center">
+      <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Kategorien</h1>
+        <Link
+          href="/"
+          className="text-sm text-muted-foreground hover:text-foreground"
+        >
+          Zurück
+        </Link>
+      </div>
+      <div className="flex justify-end">
         <Button size="sm" onClick={() => setFormOpen(true)}>
           <Plus className="h-4 w-4 mr-1" />
           Neue Kategorie
