@@ -24,6 +24,12 @@ export default function Home() {
         >
           Transaktionen verwalten
         </Link>
+        <Link
+          href="/budgets"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          Budgets verwalten
+        </Link>
       </nav>
     </main>
   );

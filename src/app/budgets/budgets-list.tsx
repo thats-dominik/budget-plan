@@ -1,0 +1,145 @@
+"use client"
+
+import { useState } from "react"
+import { Plus, Trash2, ChevronLeft, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { BudgetForm } from "./budget-form"
+import { deleteBudget, type BudgetWithCategory } from "./actions"
+import { type Category } from "@/app/categories/actions"
+
+type BudgetsListProps = {
+  budgets: BudgetWithCategory[]
+  categories: Category[]
+  periodStart: string
+  periodEnd: string
+}
+
+function formatMonth(dateStr: string): string {
+  const date = new Date(dateStr + "T00:00:00")
+  return date.toLocaleDateString("de-DE", { month: "long", year: "numeric" })
+}
+
+function getMonthPeriod(date: Date): { start: string; end: string } {
+  const year = date.getFullYear()
+  const month = date.getMonth()
+  const start = new Date(year, month, 1)
+  const end = new Date(year, month + 1, 0)
+  return {
+    start: start.toISOString().split("T")[0],
+    end: end.toISOString().split("T")[0],
+  }
+}
+
+function formatAmount(amount: number): string {
+  return new Intl.NumberFormat("de-DE", {
+    style: "currency",
+    currency: "EUR",
+  }).format(amount)
+}
+
+export function BudgetsList({
+  budgets,
+  categories,
+  periodStart,
+  periodEnd,
+}: BudgetsListProps) {
+  const [formOpen, setFormOpen] = useState(false)
+
+  async function handleDelete(id: string) {
+    if (!confirm("Möchtest du dieses Budget wirklich löschen?")) {
+      return
+    }
+    const result = await deleteBudget(id)
+    if (result.error) {
+      alert(result.error)
+    }
+  }
+
+  function navigateToPeriod(offset: number) {
+    const currentDate = new Date(periodStart + "T00:00:00")
+    currentDate.setMonth(currentDate.getMonth() + offset)
+    const newPeriod = getMonthPeriod(currentDate)
+    window.location.href = `/budgets?start=${newPeriod.start}&end=${newPeriod.end}`
+  }
+
+  // Get categories that don't have a budget yet for this period
+  const budgetedCategoryIds = new Set(budgets.map((b) => b.category_id))
+  const availableCategories = categories.filter(
+    (c) => !budgetedCategoryIds.has(c.id)
+  )
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-bold">Budgets</h1>
+      </div>
+
+      {/* Period selector */}
+      <div className="flex items-center justify-center gap-4">
+        <Button variant="ghost" size="icon" onClick={() => navigateToPeriod(-1)}>
+          <ChevronLeft className="h-4 w-4" />
+        </Button>
+        <span className="text-lg font-medium min-w-[180px] text-center">
+          {formatMonth(periodStart)}
+        </span>
+        <Button variant="ghost" size="icon" onClick={() => navigateToPeriod(1)}>
+          <ChevronRight className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {/* Add budget button */}
+      <div className="flex justify-end">
+        <Button
+          size="sm"
+          onClick={() => setFormOpen(true)}
+          disabled={availableCategories.length === 0}
+        >
+          <Plus className="h-4 w-4 mr-1" />
+          Budget hinzufügen
+        </Button>
+      </div>
+
+      {budgets.length === 0 ? (
+        <div className="text-center py-12 text-muted-foreground">
+          <p>Keine Budgets für diesen Monat.</p>
+          <p className="text-sm mt-1">
+            Füge ein Budget hinzu, um deine Ausgaben zu planen.
+          </p>
+        </div>
+      ) : (
+        <div className="border rounded-lg divide-y">
+          {budgets.map((budget) => (
+            <div
+              key={budget.id}
+              className="group flex items-center gap-2 py-3 px-4"
+            >
+              <span className="flex-1 text-sm">
+                {budget.categories?.name ?? "Kategorie gelöscht"}
+              </span>
+              <span className="text-sm font-mono">
+                {formatAmount(budget.target_amount)}
+              </span>
+              <div className="opacity-0 group-hover:opacity-100 flex gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  onClick={() => handleDelete(budget.id)}
+                >
+                  <Trash2 className="h-3 w-3" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <BudgetForm
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        categories={availableCategories}
+        periodStart={periodStart}
+        periodEnd={periodEnd}
+      />
+    </div>
+  )
+}
