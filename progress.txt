@@ -269,3 +269,23 @@
   - Account mapping is required; category mapping is optional (unmapped = null)
 
 ---
+
+## 2026-01-29 - ST-17
+
+- What was implemented: PWA install support with manifest and service worker
+- Files changed:
+  - Created `public/manifest.json` - PWA manifest with app name, icons, display mode
+  - Created `public/sw.js` - Service worker with network-first caching strategy
+  - Created `public/icons/icon.svg` - Source SVG icon (letter B on dark background)
+  - Created `public/icons/icon-192.png` - 192x192 PNG icon for PWA
+  - Created `public/icons/icon-512.png` - 512x512 PNG icon for PWA
+  - Created `src/components/service-worker-register.tsx` - Client component to register service worker
+  - Updated `src/app/layout.tsx` - Added manifest link, apple-web-app meta, and service worker registration
+- **Learnings for future iterations:**
+  - Next.js metadata API supports `manifest` and `appleWebApp` properties for PWA configuration
+  - Service worker registration should be in a client component using useEffect
+  - Use `display: "standalone"` in manifest for app-like experience
+  - iOS requires `apple-touch-icon` link and `appleWebApp.capable: true` for proper home screen installation
+  - Use `sharp-cli` via npx to convert SVG to PNG for icons
+
+---
