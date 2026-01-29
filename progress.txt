@@ -13,6 +13,21 @@
 
 ---
 
+## 2026-01-29 - ST-11
+
+- What was implemented: Budget calculations showing spend vs target per category
+- Files changed:
+  - Updated `src/app/budgets/actions.ts` - Added `getCategorySpendingForPeriod` function and `CategorySpending` type
+  - Updated `src/app/budgets/page.tsx` - Fetches spending data alongside budgets
+  - Updated `src/app/budgets/budgets-list.tsx` - Displays spend vs target with over/under status and progress bar
+- **Learnings for future iterations:**
+  - Aggregate transactions by category using a Map for O(n) complexity
+  - net_spending = outflow - inflow (positive = spent money, negative = gained money)
+  - Supabase returns single relation as object, but TypeScript infers array - cast via `unknown` first
+  - Progress bar width calculation: `min(100, spent/target * 100)` to cap at 100%
+
+---
+
 ## 2026-01-29 - ST-10
 
 - What was implemented: Budgets UI with period selector and per-category budget input

@@ -148,7 +148,7 @@
         "Verify in browser"
       ],
       "priority": 11,
-      "passes": false,
+      "passes": true,
       "notes": "No ready-to-assign."
     },
     {
