@@ -243,6 +243,76 @@
       "priority": 18,
       "passes": true,
       "notes": "No new features."
+    },
+    {
+      "id": "UX-01",
+      "title": "Global navigation menu",
+      "description": "As a user, I need a consistent navigation menu so I can move between sections easily.",
+      "acceptanceCriteria": [
+        "A global nav is visible on desktop and mobile",
+        "Primary routes are accessible: Dashboard, Accounts, Categories, Transactions, Budgets, Settings",
+        "Current page is visually indicated",
+        "Verify in browser"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": "UX-only change; no new features or data model changes."
+    },
+    {
+      "id": "UX-02",
+      "title": "Desktop landing and layout refinement",
+      "description": "As a desktop user, I want a clearer landing/dashboard layout than a simple single-column list.",
+      "acceptanceCriteria": [
+        "Dashboard/landing uses a structured desktop layout (sections or grid)",
+        "Key actions are visually clear",
+        "No business logic changes",
+        "Verify in browser"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": "Focus on layout and visual hierarchy only."
+    },
+    {
+      "id": "UX-03",
+      "title": "Desktop add-transaction action",
+      "description": "As a desktop user, I want a clear add-transaction action instead of only a thin inline row.",
+      "acceptanceCriteria": [
+        "Desktop shows an obvious add-transaction button or panel",
+        "Add flow opens the existing transaction form",
+        "No changes to transaction data model",
+        "Verify in browser"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": "Reuse existing form; improve entry point only."
+    },
+    {
+      "id": "UX-04",
+      "title": "Mobile floating add button + quick add",
+      "description": "As a mobile user, I want a floating '+' button that opens quick add for transactions.",
+      "acceptanceCriteria": [
+        "Floating '+' button visible bottom-right on mobile",
+        "Opens add-transaction UI",
+        "Quick add allows choosing category, payee, account, date",
+        "Verify in browser"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": "UX-only; no new data fields."
+    },
+    {
+      "id": "UX-05",
+      "title": "Budget period navigation forward/back",
+      "description": "As a user, I can navigate budgets backward and forward by period.",
+      "acceptanceCriteria": [
+        "Budget period selector supports both previous and next navigation",
+        "Forward navigation works for all valid periods",
+        "No changes to budget calculations",
+        "Verify in browser"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": "Fix UX navigation only."
     }
   ]
 }

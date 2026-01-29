@@ -207,3 +207,31 @@ Diese Entscheidungen dürfen **nicht** ohne explizite Anweisung geändert werden
 - Warnungen & Forecasts
 
 Diese Punkte sind **explizit nicht Teil des MVP**.
+
+---
+
+## UX-Dogmen (verbindlich)
+
+- Die App darf sich nicht wie ein Prototyp oder „Dummy Phone UI“ anfühlen
+- Orientierung ist wichtiger als maximale Reduktion
+- Zentrale Aktionen müssen visuell klar als solche erkennbar sein
+- Desktop- und Mobile-UX dürfen unterschiedlich sein
+- Navigation ist kein Nice-to-have, sondern Pflicht
+
+### Navigation
+- Jede Seite muss über eine globale Navigation erreichbar sein
+- Aktiver Bereich muss visuell hervorgehoben sein
+- Navigation darf nicht implizit oder versteckt sein
+
+### Add-Transaction
+- Das Hinzufügen von Transaktionen ist die wichtigste Aktion der App
+- Diese Aktion muss:
+  - auf Desktop klar sichtbar sein
+  - auf Mobile mit minimalem Aufwand erreichbar sein
+- Versteckte oder schmale Inline-Eingaben sind zu vermeiden
+
+### Budgets
+- UX-Bugs (z. B. fehlende Vorwärts-Navigation) haben Vorrang vor neuen Features
+- Der Nutzer darf niemals „feststecken“
+
+Diese Regeln gelten für alle UX- und UI-Stories.

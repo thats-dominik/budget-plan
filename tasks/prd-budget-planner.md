@@ -160,3 +160,35 @@ Der MVP ist erfolgreich, wenn der Nutzer:
 - Über- und Unterschreitungen klar sieht
 - einen Vermögensüberblick erhält
 - ohne YNAB-Komplexität auskommt
+
+---
+
+## 11. UX- & Navigationsanforderungen (Ergänzung)
+
+Die App muss sich für den Nutzer wie ein zusammenhängendes System anfühlen, nicht wie einzelne isolierte Seiten.
+
+### Navigation
+- Eine globale Navigation ist Pflicht
+- Der Nutzer muss jederzeit erkennen:
+  - wo er sich befindet
+  - wie er zu anderen Hauptbereichen gelangt
+- Navigation ist auf allen geschützten Seiten sichtbar
+- Desktop und Mobile dürfen unterschiedliche Navigationsmuster verwenden
+
+### Desktop UX
+- Desktop ist kein hochskalierter Mobile-Screen
+- Zentrale Aktionen (z. B. „Add Transaction“) müssen klar sichtbar und leicht erreichbar sein
+- Lineare Listen ohne Struktur sind zu vermeiden
+- Dashboard soll ein strukturiertes Layout haben (z. B. Grid statt Einspalte)
+
+### Mobile UX
+- Schnelle Erfassung hat Priorität
+- Zentrale Aktion zum Hinzufügen von Transaktionen muss jederzeit erreichbar sein
+- Mobile UX darf sich von Desktop UX unterscheiden, solange Funktionalität gleich bleibt
+
+### Budget UX
+- Perioden-Navigation muss vorwärts und rückwärts möglich sein
+- UX darf keine Sackgassen enthalten (z. B. nur rückwärts navigierbar)
+
+Diese Punkte betreffen ausschliesslich UX und Interaktion.
+Das zugrunde liegende Datenmodell und die Business-Logik bleiben unverändert.
