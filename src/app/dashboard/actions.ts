@@ -13,6 +13,54 @@ export type DashboardSummary = {
   accountBalances: AccountBalance[]
 }
 
+export type CategorySpending = {
+  name: string
+  spent: number
+}
+
+export async function getSpendingByCategory(): Promise<CategorySpending[]> {
+  const supabase = await createClient()
+
+  // Get current month date range
+  const now = new Date()
+  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1)
+  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0)
+  const startDate = startOfMonth.toISOString().split("T")[0]
+  const endDate = endOfMonth.toISOString().split("T")[0]
+
+  // Fetch transactions with categories for current month
+  const { data: transactions, error } = await supabase
+    .from("transactions")
+    .select("category_id, inflow, outflow, categories(name)")
+    .gte("date", startDate)
+    .lte("date", endDate)
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  // Aggregate spending by category
+  const spendingMap = new Map<string, { name: string; spent: number }>()
+
+  for (const tx of transactions ?? []) {
+    if (!tx.category_id) continue
+
+    const outflow = parseFloat(tx.outflow) || 0
+    const inflow = parseFloat(tx.inflow) || 0
+    const netSpent = outflow - inflow
+
+    const categoryName = (tx.categories as unknown as { name: string })?.name || "Unbekannt"
+    const current = spendingMap.get(tx.category_id) || { name: categoryName, spent: 0 }
+    current.spent += netSpent
+    spendingMap.set(tx.category_id, current)
+  }
+
+  // Convert to array and filter to only positive spending
+  return Array.from(spendingMap.values())
+    .filter((c) => c.spent > 0)
+    .sort((a, b) => b.spent - a.spent)
+}
+
 export async function getDashboardSummary(): Promise<DashboardSummary> {
   const supabase = await createClient()
 

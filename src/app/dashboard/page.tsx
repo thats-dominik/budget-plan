@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { getDashboardSummary } from "./actions"
+import { getDashboardSummary, getSpendingByCategory } from "./actions"
+import { SpendingChart } from "./spending-chart"
 
 function formatCurrency(amount: number): string {
   return new Intl.NumberFormat("de-DE", {
@@ -9,7 +10,10 @@ function formatCurrency(amount: number): string {
 }
 
 export default async function DashboardPage() {
-  const summary = await getDashboardSummary()
+  const [summary, spendingByCategory] = await Promise.all([
+    getDashboardSummary(),
+    getSpendingByCategory(),
+  ])
 
   return (
     <main className="min-h-screen p-4">
@@ -29,6 +33,16 @@ export default async function DashboardPage() {
         <p className={`text-3xl font-bold mt-1 ${summary.totalAssets >= 0 ? "text-green-500" : "text-red-500"}`}>
           {formatCurrency(summary.totalAssets)}
         </p>
+      </div>
+
+      {/* Spending Chart */}
+      <div className="rounded-lg border bg-card mb-6">
+        <div className="p-4 border-b">
+          <h2 className="font-semibold">Ausgaben diesen Monat</h2>
+        </div>
+        <div className="p-4">
+          <SpendingChart data={spendingByCategory} />
+        </div>
       </div>
 
       {/* Account Balances */}
